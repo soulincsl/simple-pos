@@ -4,6 +4,7 @@ import database from '../config/database'
 
 interface UserAttributes {
 	user_id?: number
+	organization_id: number
 	username: string
 	email: string
 	password?: string
@@ -12,14 +13,9 @@ interface UserAttributes {
 	phone: string
 	pin_code?: string
 	role: string
-	hourly_rate: number
+	default_branch_id: number
 	commission_rate: number
-	customer_type: string
-	avatar_url?: string
-	address?: string
-	postal_code?: string
-	preferred_language?: string
-	notifications_enabled?: boolean
+	avatar_url: string
 	is_active?: boolean
 	email_verified?: boolean
 	phone_verified?: boolean
@@ -30,22 +26,18 @@ interface UserAttributes {
 
 class User extends Model<UserAttributes> implements UserAttributes {
 	public user_id!: number
+	public organization_id!: number
 	public username!: string
 	public email!: string
 	public password!: string
-	public refreshToken?: string
+	public refresh_token?: string
 	public full_name!: string
 	public phone!: string
 	public pin_code!: string
 	public role!: string
-	public hourly_rate!: number
+	public default_branch_id!: number
 	public commission_rate!: number
-	public customer_type!: string
 	public avatar_url!: string
-	public address!: string
-	public postal_code!: string
-	public preferred_language!: string
-	public notifications_enabled!: boolean
 	public is_active!: boolean
 	public email_verified!: boolean
 	public phone_verified!: boolean
@@ -76,6 +68,10 @@ User.init(
 			type: DataTypes.INTEGER,
 			autoIncrement: true,
 			primaryKey: true
+		},
+		organization_id: {
+			type: new DataTypes.INTEGER(),
+			allowNull: false
 		},
 		username: {
 			type: new DataTypes.STRING(128),
@@ -109,8 +105,8 @@ User.init(
 			type: DataTypes.ENUM('owner', 'manager', 'cashier', 'customer'),
 			allowNull: false
 		},
-		hourly_rate: {
-			type: DataTypes.DECIMAL(10, 2),
+		default_branch_id: {
+			type: DataTypes.DECIMAL(5, 2),
 			allowNull: false,
 			defaultValue: 0.0
 		},
@@ -119,30 +115,9 @@ User.init(
 			allowNull: false,
 			defaultValue: 0.0
 		},
-		customer_type: {
-			type: DataTypes.ENUM('regular', 'vip', 'wholesale'),
-			allowNull: false
-		},
 		avatar_url: {
 			type: new DataTypes.STRING(256),
 			allowNull: true
-		},
-		address: {
-			type: new DataTypes.STRING(256),
-			allowNull: true
-		},
-		postal_code: {
-			type: new DataTypes.STRING(16),
-			allowNull: true
-		},
-		preferred_language: {
-			type: new DataTypes.STRING(32),
-			allowNull: true
-		},
-		notifications_enabled: {
-			type: DataTypes.BOOLEAN,
-			allowNull: false,
-			defaultValue: true
 		},
 		is_active: {
 			type: DataTypes.BOOLEAN,

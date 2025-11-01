@@ -1,8 +1,10 @@
 import { DataTypes, Model } from 'sequelize'
 import database from '../config/database'
+import Organization from './Organization'
 
 interface CategoryAttributes {
 	category_id?: number
+	organization_id: number
 	category_name: string
 	slug: string
 	description?: string
@@ -19,6 +21,7 @@ interface CategoryAttributes {
 
 class Category extends Model<CategoryAttributes> implements CategoryAttributes {
 	public category_id!: number
+	public organization_id!: number
 	public category_name!: string
 	public slug!: string
 	public description!: string
@@ -43,6 +46,10 @@ Category.init(
 			type: DataTypes.INTEGER,
 			autoIncrement: true,
 			primaryKey: true
+		},
+		organization_id: {
+			type: new DataTypes.INTEGER(),
+			allowNull: false
 		},
 		category_name: {
 			type: new DataTypes.STRING(128),
@@ -104,5 +111,12 @@ Category.init(
 		updatedAt: 'updated_at'
 	}
 )
+
+Category.belongsTo(Organization, {
+	foreignKey: 'organization_id',
+	targetKey: 'organization_id',
+	onDelete: 'CASCADE',
+	as: 'Organization'
+})
 
 export default Category
